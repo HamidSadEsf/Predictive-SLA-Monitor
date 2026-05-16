@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive SLA Monitor | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="dashboard-sidebar">
+            <header class="panel-header">
+                <div class="header-main">
+                    <h1>SLA Risk Monitor</h1>
+                    <span class="badge" id="risk-status">Loading...</span>
+                </div>
+                <select id="partner-selector">
+                </select>
+            </header>
+
+            <section class="prediction-card">
+                <div class="score-display">
+                    <div class="radial-progress">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle" id="score-circle" stroke-dasharray="0, 100"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <div class="score-value" id="score-text">--</div>
+                    </div>
+                    <div class="action-box">
+                        <span class="label">Suggested Action:</span>
+                        <div id="suggested-action" class="action-text">--</div>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <main class="dashboard-main">
+            <section class="signals-section">
+                <div class="section-header">
+                    <h3>Signal Breakdown</h3>
+                    <button class="btn btn-outline" id="inspect-btn">View Agent Logic</button>
+                </div>
+                <div class="logic-details" id="logic-details">
+                    <p><strong>Heuristic Engine:</strong> Evaluated 4 primary signals using temporal weighting. High
+                        ticket volume combined with API inactivity indicates integration failure risk.</p>
+                </div>
+                <div id="signal-container" class="signal-list">
+                </div>
+                <div class="attribution">
+                    Based on data from CRM, Slack, and API Logs. Last updated: <span id="last-updated">--</span>
+                </div>
+            </section>
+
+            <section class="guardrail-section" id="guardrail">
+                <h3>Resolve Alert</h3>
+                <div class="feedback-form">
+                    <label>Validation</label>
+                    <div class="btn-group">
+                        <button class="btn btn-outline active" data-valid="true">True Positive</button>
+                        <button class="btn btn-outline" data-valid="false">False Positive</button>
+                    </div>
+                    <label>Human Context</label>
+                    <select id="user-context">
+                        <option value="call-held">Client Sync Held</option>
+                        <option value="email-sent">Email Drafted</option>
+                        <option value="resolved">Already Resolved</option>
+                        <option value="miscalculated">Incorrect Data Signal</option>
+                    </select>
+                    <textarea id="review-note" placeholder="Add manual review note..."></textarea>
+                    <button class="btn btn-success" id="submit-feedback">Acknowledge & Close</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
